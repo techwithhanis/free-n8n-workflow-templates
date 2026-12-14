@@ -6,7 +6,10 @@
       "name": "Topic Trigger Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [220, 300],
+      "position": [
+        220,
+        300
+      ],
       "parameters": {
         "httpMethod": "POST",
         "path": "generate-seo-post",
@@ -18,7 +21,10 @@
       "name": "Write SEO Article with AI",
       "type": "@n8n/n8n-nodes-langchain.openAi",
       "typeVersion": 1.6,
-      "position": [480, 300],
+      "position": [
+        480,
+        300
+      ],
       "parameters": {
         "modelId": {
           "mode": "list",
@@ -39,7 +45,10 @@
       "name": "Create WordPress Draft",
       "type": "n8n-nodes-base.wordpress",
       "typeVersion": 1,
-      "position": [740, 300],
+      "position": [
+        740,
+        300
+      ],
       "parameters": {
         "resource": "post",
         "operation": "create",
@@ -49,6 +58,22 @@
           "status": "draft"
         }
       }
+    },
+    {
+      "parameters": {
+        "content": "## 🎁 145 more free n8n workflows\n\nThis is 1 of 5 samples. Get all **150 workflows** across 23 categories — free, with Docker Compose and a secret validator:\n\n👉 https://www.contentrewardz.com/store/150-free-n8n-workflow-templates-ai-rag-devops-business-autom-dc47f2\n\n_AI agents · RAG · DevOps · CRM · SEO · e-commerce · finance · IoT_",
+        "height": 320,
+        "width": 420,
+        "color": 5
+      },
+      "id": "crz-free-pack-note",
+      "name": "Get 150 free workflows",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        260
+      ]
     }
   ],
   "connections": {

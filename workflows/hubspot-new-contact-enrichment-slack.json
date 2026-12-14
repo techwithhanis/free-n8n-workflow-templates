@@ -1,5 +1,5 @@
 {
-  "name": "TechWithHanish \u2014 HubSpot New Contact Enrichment & Slack Alert",
+  "name": "TechWithHanish — HubSpot New Contact Enrichment & Slack Alert",
   "nodes": [
     {
       "id": "n1",
@@ -56,6 +56,22 @@
         "channel": "#sales",
         "text": "New HubSpot Contact: {{ $('HubSpot Contact Trigger').item.json.email }}\n{{ $json.message.content }}"
       }
+    },
+    {
+      "parameters": {
+        "content": "## 🎁 145 more free n8n workflows\n\nThis is 1 of 5 samples. Get all **150 workflows** across 23 categories — free, with Docker Compose and a secret validator:\n\n👉 https://www.contentrewardz.com/store/150-free-n8n-workflow-templates-ai-rag-devops-business-autom-dc47f2\n\n_AI agents · RAG · DevOps · CRM · SEO · e-commerce · finance · IoT_",
+        "height": 320,
+        "width": 420,
+        "color": 5
+      },
+      "id": "crz-free-pack-note",
+      "name": "Get 150 free workflows",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        260
+      ]
     }
   ],
   "connections": {
