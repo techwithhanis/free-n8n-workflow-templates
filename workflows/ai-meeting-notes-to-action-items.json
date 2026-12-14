@@ -1,0 +1,114 @@
+{
+  "name": "TechWithHanish \u2014 AI Meeting Transcript to Action Items",
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "Transcript Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "meeting-notes",
+        "responseMode": "onReceived"
+      }
+    },
+    {
+      "id": "n2",
+      "name": "Extract Decisions & Tasks",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.6,
+      "position": [
+        460,
+        300
+      ],
+      "parameters": {
+        "modelId": {
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "Extract JSON {summary, decisions, action_items} from transcript: {{ ($json.body.transcript || '').slice(0, 7000) }}"
+            }
+          ]
+        },
+        "jsonOutput": true
+      }
+    },
+    {
+      "id": "n3",
+      "name": "Save Meeting to Notion",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        200
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "create",
+        "databaseId": {
+          "mode": "id",
+          "value": "={{ $env.NOTION_DATABASE_ID }}"
+        }
+      }
+    },
+    {
+      "id": "n4",
+      "name": "Post Action Items to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        400
+      ],
+      "parameters": {
+        "channel": "#general",
+        "text": "Meeting Summary: {{ $json.summary }}"
+      }
+    }
+  ],
+  "connections": {
+    "Transcript Webhook": {
+      "main": [
+        [
+          {
+            "node": "Extract Decisions & Tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Decisions & Tasks": {
+      "main": [
+        [
+          {
+            "node": "Save Meeting to Notion",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Post Action Items to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "author": "TechWithHanish (techwithhanis)",
+    "category": "AI Agents & RAG"
+  },
+  "tags": []
+}

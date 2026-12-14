@@ -1,0 +1,87 @@
+{
+  "name": "TechWithHanish — AI SEO Blog Generator to WordPress Draft",
+  "nodes": [
+    {
+      "id": "node-seo-webhook",
+      "name": "Topic Trigger Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "generate-seo-post",
+        "responseMode": "lastNode"
+      }
+    },
+    {
+      "id": "node-ai-blog",
+      "name": "Write SEO Article with AI",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.6,
+      "position": [480, 300],
+      "parameters": {
+        "modelId": {
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "jsonOutput": true,
+        "messages": {
+          "values": [
+            {
+              "content": "Write an original SEO-friendly blog article in HTML format about: {{ $json.body.topic }}. Return JSON with: title, excerpt, html_content."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-wp-draft",
+      "name": "Create WordPress Draft",
+      "type": "n8n-nodes-base.wordpress",
+      "typeVersion": 1,
+      "position": [740, 300],
+      "parameters": {
+        "resource": "post",
+        "operation": "create",
+        "title": "={{ $json.title }}",
+        "additionalFields": {
+          "content": "={{ $json.html_content }}",
+          "status": "draft"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Topic Trigger Webhook": {
+      "main": [
+        [
+          {
+            "node": "Write SEO Article with AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write SEO Article with AI": {
+      "main": [
+        [
+          {
+            "node": "Create WordPress Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "author": "TechWithHanish (techwithhanis)",
+    "category": "WordPress & SEO"
+  },
+  "tags": []
+}

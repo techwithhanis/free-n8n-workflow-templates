@@ -1,0 +1,116 @@
+{
+  "name": "TechWithHanish — AI RAG Document Q&A Chatbot",
+  "nodes": [
+    {
+      "id": "node-chat-trigger",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 300],
+      "parameters": {
+        "options": {}
+      }
+    },
+    {
+      "id": "node-ai-agent",
+      "name": "AI RAG Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [540, 300],
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful documentation assistant built by TechWithHanish. Answer strictly using retrieved context and cite relevant sections clearly."
+        }
+      }
+    },
+    {
+      "id": "node-openai-model",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [440, 520],
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "options": {
+          "temperature": 0.2
+        }
+      }
+    },
+    {
+      "id": "node-memory",
+      "name": "Window Buffer Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [620, 520],
+      "parameters": {
+        "contextWindowLength": 10
+      }
+    },
+    {
+      "id": "node-vector-tool",
+      "name": "Knowledge Base Retriever",
+      "type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+      "typeVersion": 1,
+      "position": [800, 520],
+      "parameters": {
+        "name": "knowledge_base",
+        "description": "Search internal documents and FAQs before answering user questions."
+      }
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI RAG Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI RAG Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI RAG Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Knowledge Base Retriever": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI RAG Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "author": "TechWithHanish (techwithhanis)",
+    "category": "AI Agents & RAG"
+  },
+  "tags": []
+}

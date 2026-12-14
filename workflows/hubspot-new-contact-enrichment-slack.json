@@ -1,0 +1,94 @@
+{
+  "name": "TechWithHanish \u2014 HubSpot New Contact Enrichment & Slack Alert",
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "HubSpot Contact Trigger",
+      "type": "n8n-nodes-base.hubspotTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "eventsUi": {
+          "eventValues": [
+            {
+              "name": "contact.creation"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "n2",
+      "name": "Summarize Company Domain",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.6,
+      "position": [
+        460,
+        300
+      ],
+      "parameters": {
+        "modelId": {
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "Infer likely company industry & pitch angle from email domain: {{ $json.email }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "n3",
+      "name": "Notify Sales Team",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        700,
+        300
+      ],
+      "parameters": {
+        "channel": "#sales",
+        "text": "New HubSpot Contact: {{ $('HubSpot Contact Trigger').item.json.email }}\n{{ $json.message.content }}"
+      }
+    }
+  ],
+  "connections": {
+    "HubSpot Contact Trigger": {
+      "main": [
+        [
+          {
+            "node": "Summarize Company Domain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize Company Domain": {
+      "main": [
+        [
+          {
+            "node": "Notify Sales Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "author": "TechWithHanish (techwithhanis)",
+    "category": "Leads, CRM & Sheets"
+  },
+  "tags": []
+}

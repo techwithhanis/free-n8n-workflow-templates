@@ -1,0 +1,107 @@
+{
+  "name": "TechWithHanish — GitHub Pull Request AI Code Reviewer",
+  "nodes": [
+    {
+      "id": "node-pr-trigger",
+      "name": "GitHub PR Trigger",
+      "type": "n8n-nodes-base.githubTrigger",
+      "typeVersion": 1,
+      "position": [220, 300],
+      "parameters": {
+        "events": [
+          "pull_request"
+        ]
+      }
+    },
+    {
+      "id": "node-get-diff",
+      "name": "Fetch PR Diff",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300],
+      "parameters": {
+        "url": "={{ $json.pull_request.diff_url }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "node-ai-review",
+      "name": "AI Code Review",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.6,
+      "position": [700, 300],
+      "parameters": {
+        "modelId": {
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "Review this pull request diff for bugs, security risks, and performance issues. Keep feedback concise and actionable:\n\n{{ ($json.data || '').slice(0, 8000) }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-pr-comment",
+      "name": "Post PR Review Comment",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1,
+      "position": [940, 300],
+      "parameters": {
+        "resource": "issue",
+        "operation": "createComment",
+        "owner": "={{ $('GitHub PR Trigger').item.json.repository.owner.login }}",
+        "repository": "={{ $('GitHub PR Trigger').item.json.repository.name }}",
+        "issueNumber": "={{ $('GitHub PR Trigger').item.json.number }}",
+        "body": "### AI Review (TechWithHanish)\n\n{{ $json.message.content }}"
+      }
+    }
+  ],
+  "connections": {
+    "GitHub PR Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch PR Diff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch PR Diff": {
+      "main": [
+        [
+          {
+            "node": "AI Code Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Code Review": {
+      "main": [
+        [
+          {
+            "node": "Post PR Review Comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "author": "TechWithHanish (techwithhanis)",
+    "category": "DevOps & GitHub"
+  },
+  "tags": []
+}
