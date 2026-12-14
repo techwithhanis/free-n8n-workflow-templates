@@ -1,5 +1,7 @@
 # Free n8n Workflow Templates — 150 ready-to-import AI, RAG & automation workflows
 
+![150 Free n8n Workflow Templates](cover.png)
+
 **Five complete n8n workflow templates in this repo, and all 150 free at
 [ContentRewardz](https://www.contentrewardz.com/store/150-free-n8n-workflow-templates-ai-rag-devops-business-autom-dc47f2).**
 
