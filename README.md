@@ -1,7 +1,7 @@
 # Free n8n Workflow Templates — 150 ready-to-import AI, RAG & automation workflows
 
 **Five complete n8n workflow templates in this repo, and all 150 free at
-[ContentRewardz](https://contentrewardz.com).**
+[ContentRewardz](https://www.contentrewardz.com/store/150-free-n8n-workflow-templates-ai-rag-devops-business-autom-dc47f2).**
 
 Every workflow is original, production-ready and imports into self-hosted n8n in one click — AI
 agents, RAG chatbots, DevOps alerting, CRM enrichment, SEO publishing and more, across 23
@@ -9,12 +9,12 @@ categories. No API keys are bundled; you plug in your own.
 
 [![n8n](https://img.shields.io/badge/n8n-workflows-EA4B71)](https://n8n.io/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Get all 150 free](https://img.shields.io/badge/get%20all%20150-free-4f9dff)](https://contentrewardz.com)
+[![Get all 150 free](https://img.shields.io/badge/get%20all%20150-free-4f9dff)](https://www.contentrewardz.com/store/150-free-n8n-workflow-templates-ai-rag-devops-business-autom-dc47f2)
 
 ## 👉 Get the full pack — free
 
 The complete library of **150 workflows across 23 categories**, plus the Docker Compose setup and
-the Python JSON/secret validator, is available free at **[contentrewardz.com](https://contentrewardz.com)**.
+the Python JSON/secret validator, is available free at **[Content Rewardz](https://www.contentrewardz.com/store/150-free-n8n-workflow-templates-ai-rag-devops-business-autom-dc47f2)**.
 
 ## What's in this sample
 
@@ -43,13 +43,13 @@ crypto · Legal, compliance & security · Healthcare, education & NGO · Real es
 Gaming, media & creative · Social growth & marketing · Data, ETL, webhooks & cloud · Agriculture &
 smart farming · Manufacturing, energy & industrial · Automotive & mobility.
 
-**[Download all 150 free → contentrewardz.com](https://contentrewardz.com)**
+**[Download all 150 free → Content Rewardz](https://www.contentrewardz.com/store/150-free-n8n-workflow-templates-ai-rag-devops-business-autom-dc47f2)**
 
 ## FAQ
 
 **Are these n8n templates free?**
 Yes. These five are MIT licensed here, and the full 150-workflow pack is free at
-[contentrewardz.com](https://contentrewardz.com).
+[Content Rewardz](https://www.contentrewardz.com/store/150-free-n8n-workflow-templates-ai-rag-devops-business-autom-dc47f2).
 
 **How do I import an n8n workflow JSON file?**
 In n8n: Workflows → Import from File → select the `.json`, then add your own credentials.
@@ -74,4 +74,4 @@ chatbot workflow, n8n automation examples, self-hosted automation, Zapier altern
 alternative, no-code workflow library, n8n Docker Compose.
 
 Built by [TechWithHanish](https://github.com/techwithhanis) · Full pack free at
-[contentrewardz.com](https://contentrewardz.com) · A star helps more people find these.
+[Content Rewardz](https://www.contentrewardz.com/store/150-free-n8n-workflow-templates-ai-rag-devops-business-autom-dc47f2) · A star helps more people find these.
