@@ -18,6 +18,10 @@ categories. No API keys are bundled; you plug in your own.
 The complete library of **150 workflows across 23 categories**, plus the Docker Compose setup and
 the Python JSON/secret validator, is available free at **[Content Rewardz](https://www.contentrewardz.com/store/150-free-n8n-workflow-templates-ai-rag-devops-business-autom-dc47f2)**.
 
+## 📚 [Browse the full catalog of all 150 workflows →](CATALOG.md)
+
+Every workflow name, node count and filename, grouped by category — so you can see exactly what you get before downloading.
+
 ## What's in this sample
 
 | Workflow | What it does |
